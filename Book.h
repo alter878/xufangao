@@ -1,35 +1,24 @@
-#pragma once
-#include <string>
+﻿#ifndef BOOK_H
+#define BOOK_H
 
-class Book {
+#include "Resource.h"
+
+class Book : public Resource {
 private:
-    std::string bookId;
-    std::string title;
     std::string author;
-    std::string category;
-    int totalCount;
-    int availableCount;
+    std::string isbn;
 
 public:
-    Book(
-        const std::string& id,
-        const std::string& title,
-        const std::string& author,
-        const std::string& category,
-        int totalCount,
-        int availableCount
-    );
+    Book(std::string id, std::string name, int total,
+         std::string author, std::string isbn);
 
-    std::string getBookId() const;
-    std::string getTitle() const;
-    std::string getAuthor() const;
-    std::string getCategory() const;
+    void display() const override;
+    std::string typeName() const override { return "图书"; }
+    std::string typeTag() const override { return "BOOK"; }
+    void saveExtra(std::ostream& os) const override;
 
-    int getTotalCount() const;
-    int getAvailableCount() const;
-
-    bool borrowBook();
-    void returnBook();
-
-    void display() const;
+    const std::string& getAuthor() const { return author; }
+    const std::string& getIsbn() const { return isbn; }
 };
+
+#endif

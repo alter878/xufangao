@@ -1,75 +1,23 @@
-#include "Book.h"
+ï»¿#include "Book.h"
+
 #include <iostream>
-#include <stdexcept>
+#include <ostream>
+#include <utility>
 
-Book::Book(
-    const std::string& id,
-    const std::string& title,
-    const std::string& author,
-    const std::string& category,
-    int totalCount,
-    int availableCount
-)
-    : bookId(id),
-    title(title),
-    author(author),
-    category(category),
-    totalCount(totalCount),
-    availableCount(availableCount) {
-    if (totalCount < 0 || availableCount < 0) {
-        throw std::invalid_argument("Í¼ÊéÊýÁ¿²»ÄÜÎª¸ºÊý");
-    }
-
-    if (availableCount > totalCount) {
-        throw std::invalid_argument("¿É½èÊýÁ¿²»ÄÜ´óÓÚ×ÜÊýÁ¿");
-    }
-}
-
-std::string Book::getBookId() const {
-    return bookId;
-}
-
-std::string Book::getTitle() const {
-    return title;
-}
-
-std::string Book::getAuthor() const {
-    return author;
-}
-
-std::string Book::getCategory() const {
-    return category;
-}
-
-int Book::getTotalCount() const {
-    return totalCount;
-}
-
-int Book::getAvailableCount() const {
-    return availableCount;
-}
-
-bool Book::borrowBook() {
-    if (availableCount <= 0) {
-        return false;
-    }
-
-    availableCount--;
-    return true;
-}
-
-void Book::returnBook() {
-    if (availableCount < totalCount) {
-        availableCount++;
-    }
+Book::Book(std::string i, std::string n, int t, std::string a, std::string s)
+    : Resource(std::move(i), std::move(n), t),
+      author(std::move(a)),
+      isbn(std::move(s)) {
 }
 
 void Book::display() const {
-    std::cout << "Í¼Êé±àºÅ£º" << bookId
-        << " | ÊéÃû£º" << title
-        << " | ×÷Õß£º" << author
-        << " | ·ÖÀà£º" << category
-        << " | ×ÜÊýÁ¿£º" << totalCount
-        << " | ¿É½èÊýÁ¿£º" << availableCount
-        << std::endl;
+    std::cout << "ã€" << typeName() << "ã€‘\n";
+    printCommon();
+    std::cout << "ä½œè€…ï¼š" << author << "\n"
+              << "ISBNï¼š" << isbn << "\n"
+              << "----------------------\n";
+}
+
+void Book::saveExtra(std::ostream& os) const {
+    os << '|' << author << '|' << isbn;
 }

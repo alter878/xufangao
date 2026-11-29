@@ -1,0 +1,8 @@
+# Library system 3 data v1
+BOOK|2|2|1|2|2
+BOOK|5|5|2|5|5
+BOOK|1|1|1|1|1
+STUDENT|S001|张三|计算机科学与技术2024级
+TEACHER|T001|李老师|计算机学院
+LOAN|S001|1|1
+LOAN|S001|5|1
